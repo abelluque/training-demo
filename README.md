@@ -4,6 +4,73 @@ Este documento describe el flujo de trabajo (**Workflow**) integral para el proc
 
 ---
 
+### 🗄️ Requisito: instalar MinIO en OpenShift
+
+Los notebooks persisten el dataset y los modelos en MinIO. Hay que desplegarlo en el clúster antes de correr el pipeline. Los manifiestos están en [`minio/`](minio/) y reproducen el despliegue de la guía [Deploy Minio in your project](https://ai-on-openshift.io/tools-and-applications/minio/minio/#deploy-minio-in-your-project).
+
+Es la versión comunitaria de MinIO: no viene incluida en Red Hat OpenShift AI, Red Hat no le da soporte, y no debe usarse como almacenamiento de producción.
+
+**Requisitos**
+
+* Acceso a un clúster de OpenShift.
+* Permisos de administrador sobre el namespace, o permiso para crear un proyecto.
+
+**1. Crear el proyecto**
+
+Si ya existe el proyecto, se puede omitir este paso. Los notebooks apuntan al Service interno `http://minio-service.telco-ai.svc.cluster.local:9000`, así que el proyecto tiene que llamarse `telco-ai`.
+
+Con Red Hat OpenShift AI instalado, desde el dashboard: **Data Science Projects → Create Project**, y anotá el *resource name* (`telco-ai`). Sin el dashboard:
+
+```bash
+oc new-project telco-ai
+```
+
+**2. Desplegar MinIO**
+
+En la consola de OpenShift, vista **Administrator** (no Developer), con el proyecto `telco-ai` seleccionado, usá **+ / Import YAML** y aplicá los archivos de `minio/`. Desde la terminal:
+
+```bash
+oc apply -n telco-ai -f minio/
+```
+
+| Manifiesto | Qué crea |
+| :--- | :--- |
+| `minio/pvc.yaml` | PVC `minio-pvc` de 20Gi (`ReadWriteOnce`) |
+| `minio/secret.yaml` | Secret `minio-secret` con usuario `minio` y contraseña `minio123` |
+| `minio/deployment.yaml` | Deployment `minio` (`quay.io/minio/minio:latest`, API en 9000 y consola en 9090) |
+| `minio/service.yaml` | Service `minio-service` (puertos `api` 9000 y `ui` 9090) |
+| `minio/routes.yaml` | Routes `minio-api` y `minio-ui`, con TLS edge |
+
+El tamaño del disco se cambia en `minio/pvc.yaml`. El usuario y la contraseña se cambian en `minio/secret.yaml`: el usuario tiene que tener al menos 3 caracteres y la contraseña al menos 8. Esos valores tienen que coincidir con los notebooks, que usan `minio` / `minio123`.
+
+Cuando termine, el pod `minio` tiene que estar en **Running** y tienen que existir dos routes:
+
+* `minio-api`: acceso programático, compatible con S3.
+* `minio-ui`: consola en el navegador.
+
+**3. Crear los buckets**
+
+Abrí la URL de la route `minio-ui` e ingresá con `minio` / `minio123`. En **Create Bucket** creá los que usa este repositorio:
+
+* `training-data`: dataset `telco_dataset.csv`.
+* `modelos-prod`: artefactos del modelo, versionados como `v1/`, `v2/`, etc.
+
+**4. Data connection en OpenShift AI**
+
+En el Data Science Project, **Add data connection** y completá el endpoint, las credenciales y el bucket para que coincidan con esta instancia. Esa conexión se puede usar en workbenches, model serving y la configuración del pipeline server. El notebook de despliegue espera una conexión llamada `minio-modelos-prod` sobre el bucket `modelos-prod`.
+
+Con las URLs de las routes, MinIO puede consumirse desde otro namespace o desde fuera del clúster. Dentro del clúster, los notebooks ya usan `http://minio-service.telco-ai.svc.cluster.local:9000`.
+
+**Desinstalar**
+
+Borra MinIO y el contenido del PVC. Hacé un backup de los buckets antes.
+
+```bash
+oc delete -n telco-ai -f minio/
+```
+
+---
+
 ### 🗺️ Mapa del Flujo de Trabajo
 
 El proceso se divide en cuatro etapas fundamentales que transforman datos crudos en un activo de inteligencia listo para ser consumido por el negocio.

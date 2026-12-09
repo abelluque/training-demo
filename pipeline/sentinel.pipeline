@@ -40,7 +40,7 @@
             "label": "",
             "ui_data": {
               "label": "generate-data.ipynb",
-              "image": "/notebook/sentinel-t-moviles/sentinel-t-moviles-wb/static/elyra/notebook.svg",
+              "image": "/notebook/sentinel-telco/sentinel-telco-wb/static/elyra/notebook.svg",
               "x_pos": 322,
               "y_pos": 97,
               "description": "Run notebook file"
@@ -107,7 +107,7 @@
             "label": "",
             "ui_data": {
               "label": "training.ipynb",
-              "image": "/notebook/sentinel-t-moviles/sentinel-t-moviles-wb/static/elyra/notebook.svg",
+              "image": "/notebook/sentinel-telco/sentinel-telco-wb/static/elyra/notebook.svg",
               "x_pos": 326,
               "y_pos": 231,
               "description": "Run notebook file"
@@ -173,7 +173,7 @@
             "label": "",
             "ui_data": {
               "label": "convert-onnx.ipynb",
-              "image": "/notebook/sentinel-t-moviles/sentinel-t-moviles-wb/static/elyra/notebook.svg",
+              "image": "/notebook/sentinel-telco/sentinel-telco-wb/static/elyra/notebook.svg",
               "x_pos": 333,
               "y_pos": 390,
               "description": "Run notebook file"
@@ -239,7 +239,7 @@
             "label": "",
             "ui_data": {
               "label": "upload-s3.ipynb",
-              "image": "/notebook/sentinel-t-moviles/sentinel-t-moviles-wb/static/elyra/notebook.svg",
+              "image": "/notebook/sentinel-telco/sentinel-telco-wb/static/elyra/notebook.svg",
               "x_pos": 340,
               "y_pos": 532,
               "description": "Run notebook file"

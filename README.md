@@ -1,4 +1,4 @@
-# 📱 Sentinel: Ecosistema de Clasificación de Intenciones (T-Moviles Argentina)
+# 📱 Sentinel: Ecosistema de Clasificación de Intenciones (Telco S.A.)
 
 Este documento describe el flujo de trabajo (**Workflow**) integral para el procesamiento de lenguaje natural aplicado a la atención al cliente de **Movistar**. El ecosistema está diseñado bajo principios de **MLOps**, asegurando que el modelo sea reproducible, optimizado y escalable.
 
@@ -52,7 +52,7 @@ El proceso se divide en cuatro etapas fundamentales que transforman datos crudos
 
 | Fase | Estado | Salida Técnica |
 | :--- | :--- | :--- |
-| **Ingesta** | ✅ Completado | `t-moviles_dataset.csv` |
+| **Ingesta** | ✅ Completado | `telco_dataset.csv` |
 | **Entrenamiento** | ✅ Completado | `pytorch_model.bin` |
 | **Optimización** | ✅ Completado | `model.onnx` |
 | **Persistencia** | ✅ Completado | `vX/` en MinIO |

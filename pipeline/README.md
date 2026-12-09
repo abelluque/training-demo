@@ -1,4 +1,4 @@
-# 📱 Sentinel: Sistema de Clasificación de Intenciones (T-Moviles Arg)
+# 📱 Sentinel: Sistema de Clasificación de Intenciones (Telco S.A.)
 
 **Sentinel** es una solución de MLOps diseñada para **Movistar Argentina** que automatiza la clasificación de motivos de contacto de clientes. Utiliza procesamiento de lenguaje natural (NLP) basado en **BETO (BERT en Español)**, optimizado con **ONNX** y desplegado sobre la infraestructura de **OpenShift AI**.
 
@@ -18,7 +18,7 @@ El proyecto se divide en 4 etapas automatizadas a través de notebooks, garantiz
 **Archivo:** `00-ingesta-datos.ipynb`
 * **Objetivo:** Preparar el dataset sintético con jerga local argentina y subirlo al Data Lake interno.
 * **Tecnologías:** `Pandas`, `Boto3`, `MinIO`.
-* **Resultado:** Archivo `t-moviles_dataset.csv` disponible en el bucket `training-data`.
+* **Resultado:** Archivo `telco_dataset.csv` disponible en el bucket `training-data`.
 
 ### 🧠 1. Entrenamiento y Fine-Tuning
 **Archivo:** `01-entrenamiento-beto.ipynb`
@@ -74,6 +74,6 @@ Una vez completado el pipeline de notebooks, el modelo se despliega en producci�
    Verificar la conexión en la URL de la Route de Streamlit.
 
 ---
-> **Proyecto:** Sentinel - T-Moviles AI  
+> **Proyecto:** Sentinel - Telco S.A.  
 > **Entorno:** OpenShift Sandbox / Production  
 > **Status:** ✅ Pipeline Funcional

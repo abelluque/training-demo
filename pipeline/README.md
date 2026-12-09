@@ -1,6 +1,6 @@
 # 📱 Sentinel: Sistema de Clasificación de Intenciones (Telco S.A.)
 
-**Sentinel** es una solución de MLOps diseñada para **Movistar Argentina** que automatiza la clasificación de motivos de contacto de clientes. Utiliza procesamiento de lenguaje natural (NLP) basado en **BETO (BERT en Español)**, optimizado con **ONNX** y desplegado sobre la infraestructura de **OpenShift AI**.
+**Sentinel** es una solución de MLOps diseñada para **Telco S.A.** que automatiza la clasificación de motivos de contacto de clientes. Utiliza procesamiento de lenguaje natural (NLP) basado en **BETO (BERT en Español)**, optimizado con **ONNX** y desplegado sobre la infraestructura de **OpenShift AI**.
 
 ---
 

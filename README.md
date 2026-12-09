@@ -1,6 +1,6 @@
 # 📱 Sentinel: Ecosistema de Clasificación de Intenciones (Telco S.A.)
 
-Este documento describe el flujo de trabajo (**Workflow**) integral para el procesamiento de lenguaje natural aplicado a la atención al cliente de **Movistar**. El ecosistema está diseñado bajo principios de **MLOps**, asegurando que el modelo sea reproducible, optimizado y escalable.
+Este documento describe el flujo de trabajo (**Workflow**) integral para el procesamiento de lenguaje natural aplicado a la atención al cliente de **Telco S.A.**. El ecosistema está diseñado bajo principios de **MLOps**, asegurando que el modelo sea reproducible, optimizado y escalable.
 
 ---
 
